@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 200 100% 95%;
+
+    --card: 222 40% 10%;
+    --card-foreground: 200 100% 95%;
+
+    --popover: 222 40% 10%;
+    --popover-foreground: 200 100% 95%;
+
+    --primary: 187 100% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 270 60% 55%;
+    --secondary-foreground: 200 100% 95%;
+
+    --muted: 222 30% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 45 100% 60%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 20%;
+    --input: 222 30% 18%;
+    --ring: 187 100% 50%;
+
+    --radius: 0.75rem;
+
+    --neon-cyan: 187 100% 50%;
+    --neon-purple: 270 60% 55%;
+    --neon-gold: 45 100% 60%;
+    --neon-green: 145 80% 50%;
+    --neon-red: 0 84% 60%;
+
+    --glow-cyan: 0 0 20px hsl(187 100% 50% / 0.4);
+    --glow-purple: 0 0 20px hsl(270 60% 55% / 0.4);
+    --glow-gold: 0 0 20px hsl(45 100% 60% / 0.4);
+
+    --sidebar-background: 222 40% 8%;
+    --sidebar-foreground: 200 100% 95%;
+    --sidebar-primary: 187 100% 50%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 15%;
+    --sidebar-accent-foreground: 200 100% 95%;
+    --sidebar-border: 222 30% 20%;
+    --sidebar-ring: 187 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glow-cyan {
+    box-shadow: var(--glow-cyan);
+  }
+  .glow-purple {
+    box-shadow: var(--glow-purple);
+  }
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(187 100% 50% / 0.6);
+  }
+  .text-glow-purple {
+    text-shadow: 0 0 10px hsl(270 60% 55% / 0.6);
+  }
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(45 100% 60% / 0.6);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.animate-orbit {
+  animation: orbit 20s linear infinite;
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
